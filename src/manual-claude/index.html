@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://omarvaldez.com/manual-claude/">
 <meta property="og:locale" content="es_MX">
 <meta property="article:published_time" content="2026-10-09">
-<meta property="article:modified_time" content="2026-10-29">
+<meta property="article:modified_time" content="2026-12-26">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://omarvaldez.com/img/manual-claude/og-manual-claude.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
   "description": "Guía práctica para integrar Claude al trabajo de investigación de posgrado, con sus límites y las reglas de integridad académica.",
   "inLanguage": "es-MX",
   "datePublished": "2026-10-09",
-  "dateModified": "2026-10-29",
+  "dateModified": "2026-12-26",
   "image": "https://omarvaldez.com/img/manual-claude/og-manual-claude.jpg",
   "author": {
     "@type": "Person",
@@ -332,7 +332,7 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .86em; bac
     <li><a href="#citar">Cómo citar este manual</a></li>
     <li><a href="#cambios">Registro de cambios</a></li>
   </ul>
-  <a class="btn btn-primario" href="manual-de-claude.pdf?v=20261029" download="Manual-de-Claude-Omar-Valdez.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descargar PDF</a>
+  <a class="btn btn-primario" href="manual-de-claude.pdf?v=20261226" download="Manual-de-Claude-Omar-Valdez.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descargar PDF</a>
 </nav>
 
 <main id="contenido" class="contenido">
@@ -340,9 +340,9 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .86em; bac
 <div class="ficha">
   <p class="bajada">Cómo configurar la herramienta, cómo integrarla al trabajo de investigación de maestría y doctorado, y dónde están sus límites.</p>
   <p class="meta">Material elaborado por el <strong>Dr. Omar Valdez Palazuelos</strong>, Investigador SNII Nivel I. Pensado para cuentas Claude Pro.</p>
-  <p class="meta">Última actualización: <time datetime="2026-10-29">29 de octubre de 2026</time> · <a href="#cambios">Qué cambió</a></p>
+  <p class="meta">Última actualización: <time datetime="2026-12-26">26 de diciembre de 2026</time> · <a href="#cambios">Qué cambió</a></p>
   <div class="acciones">
-    <a class="btn btn-primario" href="manual-de-claude.pdf?v=20261029" download="Manual-de-Claude-Omar-Valdez.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descargar PDF</a>
+    <a class="btn btn-primario" href="manual-de-claude.pdf?v=20261226" download="Manual-de-Claude-Omar-Valdez.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descargar PDF</a>
     <a class="btn" href="#citar">Cómo citar este manual</a>
   </div>
   <p class="independencia">Guía independiente, sin afiliación con Anthropic.</p>
@@ -442,14 +442,14 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .86em; bac
 
 <section id="configura">
   <h2>3. Configura tu cuenta</h2>
-  <p>Los menús pueden verse en español o en inglés, según el idioma de tu app. Aquí van en inglés, como los documenta Anthropic.</p>
+  <p>Los menús pueden verse en español o en inglés, según el idioma de tu app. Aquí van en inglés, como los documenta Anthropic. Además, Anthropic está estrenando un diseño nuevo de los ajustes y algunos nombres cambian: cuando es así, van los dos.</p>
   <ol class="pasos">
     <li><strong>Contrata o activa tu cuenta.</strong> El plan Pro cubre con holgura el trabajo de un investigador individual. Muchas instituciones tienen convenios o licencias: pregunta antes de pagar por tu cuenta.</li>
-    <li><strong>Instala la app de escritorio</strong> desde <code>claude.com/download</code>. Funciona en macOS 11 o superior y en Windows 10 o superior (Linux en beta). También puedes usar Claude en <code>claude.ai</code> desde el navegador.</li>
+    <li><strong>Instala la app de escritorio</strong> desde <code>claude.com/download</code>. Funciona en macOS 13 (Ventura) o superior y en Windows 10 o superior; en Linux está en beta, para Ubuntu 22.04 o Debian 12 en adelante. También puedes usar Claude en <code>claude.ai</code> desde el navegador.</li>
     <li><strong>Comprueba que el entrenamiento esté desactivado:</strong> en <em>Settings › Privacy</em>, <em>«Help improve our AI models»</em> debe estar apagado. Hazlo antes que cualquier otra cosa.</li>
-    <li><strong>Activa la creación de archivos:</strong> en <em>Settings › Capabilities</em>, enciende <em>«Code execution and file creation»</em>. Sin esto, Claude no genera documentos, hojas de cálculo ni usa skills.</li>
-    <li><strong>Revisa la memoria:</strong> en <em>Settings › Memory</em>. Viene activa: Claude recuerda datos de conversaciones anteriores. Puedes revisarla, corregirla o pausarla. Si trabajas dentro de un Proyecto, este tiene su propia memoria.</li>
-    <li><strong>Escribe tus instrucciones generales</strong> en <em>Settings › General › «Instructions for Claude»</em>. Aplican a todas tus conversaciones, así que no pongas ahí material no publicado. Un ejemplo:
+    <li><strong>Confirma que la creación de archivos esté encendida:</strong> en <em>Settings › Capabilities</em>, <em>«Code execution and file creation»</em> (en el diseño nuevo, <em>«Create and edit files»</em>). Viene encendida, pero sin ella Claude no genera documentos, hojas de cálculo ni usa skills.</li>
+    <li><strong>Revisa la memoria:</strong> en <em>Settings › Your Claude</em> (en el diseño anterior, <em>Settings › Memory</em>). Viene activa: Claude recuerda datos de conversaciones anteriores. Puedes revisarla, corregirla o pausarla. Si trabajas dentro de un Proyecto, este tiene su propia memoria.</li>
+    <li><strong>Escribe tus instrucciones generales</strong> en <em>Settings › Your Claude › «Instructions»</em> (en el diseño anterior, <em>Settings › Account › «Instructions for Claude»</em>). Aplican a todas tus conversaciones, así que no pongas ahí material no publicado. Un ejemplo:
       <div class="plantilla" data-titulo="Instrucciones para Claude"><pre>Soy investigador en <span class="campo">[tu disciplina]</span>, con formación doctoral. Respóndeme en español, con precisión conceptual y sin relleno; puedo con el vocabulario técnico de mi campo.
 
 Si no tienes un dato o una fuente, dilo. No inventes referencias, cifras ni citas bajo ninguna circunstancia: prefiero una respuesta incompleta a una inventada.
@@ -462,7 +462,7 @@ Distingue siempre entre lo que está establecido en la literatura, lo que está 
 <section id="hoy">
   <h2>4. Cómo funciona Claude hoy</h2>
   <p class="entrada">Claude ya no es solo un chat: en la misma conversación platica contigo y también hace el trabajo, como investigar, crear archivos o ejecutar tareas de varios pasos.</p>
-  <p>Desde el 16 de septiembre de 2026, las funciones que antes estaban en Cowork forman parte de cualquier conversación: ya no eliges un modo, describes lo que necesitas y Claude decide si responde o si toma la tarea. Tus conversaciones, tareas, Proyectos y skills se conservan. El cambio llega poco a poco a las cuentas Pro y Max, así que puedes encontrarte cualquiera de estos dos casos:</p>
+  <p>Desde el 16 de septiembre de 2026, las funciones que antes estaban en Cowork forman parte de cualquier conversación: ya no eliges un modo, describes lo que necesitas y Claude decide si responde o si toma la tarea. Tus conversaciones, tareas, Proyectos y skills se conservan. El cambio sigue llegando poco a poco a las cuentas Pro, Max y Ultra, así que puedes encontrarte cualquiera de estos dos casos:</p>
   <div class="tarjetas">
     <div class="tarjeta">
       <span class="etiqueta">Experiencia nueva</span>
@@ -481,18 +481,19 @@ Distingue siempre entre lo que está establecido en la literatura, lo que está 
     <table>
       <tr><th>Función</th><th>Para qué te sirve</th></tr>
       <tr><td><strong>Búsqueda web</strong></td><td>Literatura de acceso abierto, repositorios, preprints, datos oficiales y noticias, con ligas a las fuentes.</td></tr>
-      <tr><td><strong>Research</strong></td><td>Investigación a fondo de varias fuentes, con reporte. Se activa con «+» › Research. Consume bastante de tu límite.</td></tr>
+      <tr><td><strong>Research</strong></td><td>Investigación a fondo de varias fuentes, con reporte. Se activa con «+» › Research o, en la experiencia nueva, escribiendo <code>/deep-research</code>. Consume bastante de tu límite.</td></tr>
       <tr><td><strong>Archivos</strong></td><td>Crea Word, Excel con fórmulas, PowerPoint y PDF, y edita borradores con «Edit with Claude».</td></tr>
-      <tr><td><strong>Archivos que subes</strong></td><td>Hasta 20 por conversación y 500 MB cada uno: PDF (hasta 1,000 páginas), Word, Excel, CSV, TXT y más.</td></tr>
+      <tr><td><strong>Archivos que subes</strong></td><td>Hasta 20 por conversación y 500 MB cada uno: PDF, Word, Excel, CSV, TXT y más. En un PDF de hasta 100 páginas lee el texto y también lo visual, como gráficas y figuras; de 101 a 1,000 páginas, solo el texto.</td></tr>
       <tr><td><strong>Carpetas de tu computadora</strong></td><td>Solo en la app de escritorio, en las carpetas que conectes como <em>Trusted folders</em>.</td></tr>
       <tr><td><strong>Tareas largas</strong></td><td>Trabajos de varios pasos, incluso con subagentes en paralelo, mientras haces otra cosa.</td></tr>
       <tr><td><strong>Navegador</strong></td><td>Navegador integrado en la app de escritorio o Claude in Chrome, para consultar sitios.</td></tr>
+      <tr><td><strong>Claude Science (beta)</strong></td><td>Herramientas para investigación científica, incluidas en Pro y en despliegue por etapas: analiza tus datos crudos, escribe y corre el código, consulta artículos y bases de datos científicas y prepara figuras para publicación. Muestra el código que produjo cada resultado y te deja descargar el análisis como cuaderno de Jupyter. Se activa en <code>claude.ai/science</code>. No subas ahí datos de salud de personas identificables: Anthropic pide expresamente mantenerlos fuera.</td></tr>
     </table>
   </div>
 
   <div class="recuadro alerta">
     <strong>Lo que la búsqueda web no alcanza</strong>
-    <p>Claude navega la web abierta. <strong>No entra a Scopus, Web of Science, JSTOR ni a los textos completos detrás del muro de pago de tu biblioteca.</strong> Lo que encuentra es acceso abierto, repositorios institucionales, preprints y resúmenes. Sirve para mapear un campo y encontrar hilos; no sustituye una búsqueda sistemática con cadenas booleanas en las bases indexadas, y declararlo como tal en un artículo sería un error metodológico serio. Para el texto completo, descarga el PDF desde tu biblioteca y súbelo a la conversación.</p>
+    <p>Claude navega la web abierta. <strong>No entra a Scopus, Web of Science, JSTOR ni a los textos completos detrás del muro de pago de tu biblioteca.</strong> Lo que encuentra es acceso abierto, repositorios institucionales, preprints y resúmenes. Sirve para mapear un campo y encontrar hilos; no sustituye una búsqueda sistemática con cadenas booleanas en las bases indexadas, y declararlo como tal en un artículo sería un error metodológico serio. Para el texto completo, descarga el PDF desde tu biblioteca y súbelo a la conversación. La excepción, parcial, es Claude Science (beta): con sus plugins de ciencias de la vida consulta bases abiertas como PubMed, UniProt o GEO.</p>
   </div>
 
   <div class="recuadro info">
@@ -501,7 +502,7 @@ Distingue siempre entre lo que está establecido en la literatura, lo que está 
   </div>
 
   <h3>Modo de permisos</h3>
-  <p>En la caja de mensaje eliges cómo aprueba Claude sus acciones. En la experiencia nueva del plan Pro, el predeterminado es <em>«Automatically approve»</em>: Claude avanza solo y revisa cada acción antes de ejecutarla, pero consume más de tu límite. En <em>«Manually approve»</em> te pide permiso antes de actuar. Hay un tercero, <em>«Skip all approvals»</em>, en el que nada revisa sus acciones: no lo uses con material de investigación. Para trabajo con tus archivos, cambia a <em>«Manually approve»</em> y lee lo que vas a aprobar.</p>
+  <p>En la caja de mensaje eliges cómo aprueba Claude sus acciones. En <em>«Auto»</em>, que se está volviendo el predeterminado en Pro, Claude avanza sin detenerse en cada paso y una revisión automática de seguridad corre antes de la mayoría de sus acciones, pero consume más de tu límite. En <em>«Manual»</em> te pide permiso antes de actuar y tú decides si lo permites. Donde aparezca un tercer modo, <em>«Skip all approvals»</em>, nada revisa sus acciones: no lo uses con material de investigación. Para trabajo con tus archivos, cambia a <em>«Manual»</em> y lee lo que vas a aprobar.</p>
 </section>
 
 <section id="modelos">
@@ -510,14 +511,14 @@ Distingue siempre entre lo que está establecido en la literatura, lo que está 
   <div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla: modelos y para qué usarlos">
     <table>
       <tr><th>Modelo</th><th>Úsalo para</th><th>Consumo</th></tr>
-      <tr><td><strong>Sonnet 5.5</strong></td><td>El trabajo de todos los días: redactar, analizar, documentos, hojas de cálculo y presentaciones. Es rápido y muy capaz.</td><td>Medio</td></tr>
-      <tr><td><strong>Opus 5.5</strong></td><td>Lo difícil: discusión teórica fina, revisión crítica de un manuscrito completo, análisis con muchas variables, respuesta a dictámenes.</td><td>Alto</td></tr>
+      <tr><td><strong>Sonnet 5.6</strong></td><td>El trabajo de todos los días: redactar, analizar, documentos, hojas de cálculo y presentaciones. Es rápido y muy capaz.</td><td>Medio</td></tr>
+      <tr><td><strong>Opus 5.6</strong></td><td>Lo difícil: discusión teórica fina, revisión crítica de un manuscrito completo, análisis con muchas variables, respuesta a dictámenes. También lee mejor gráficas y diagramas.</td><td>Alto</td></tr>
       <tr><td><strong>Haiku 5.5</strong></td><td>Respuestas rápidas y tareas sencillas: corregir un párrafo, reformular, resumir algo corto.</td><td>Bajo</td></tr>
-      <tr><td><strong>Fable 5.1</strong></td><td>En el plan Pro solo se usa pagando créditos aparte.</td><td>Con costo extra</td></tr>
+      <tr><td><strong>Fable 5.2</strong></td><td>En el plan Pro solo se usa pagando créditos aparte.</td><td>Con costo extra</td></tr>
     </table>
   </div>
-  <p><strong>Nivel de esfuerzo.</strong> Low o Medium para lo rutinario, High como equilibrio, y Extra high o Max para lo más difícil. A más esfuerzo, mejores respuestas en problemas complejos, pero más consumo. En Sonnet 5.5 y Opus 5.5 el razonamiento siempre está activo.</p>
-  <p><strong>Memoria de trabajo.</strong> Opus 5.5 y Sonnet 5.5 manejan conversaciones y documentos muy largos, pero una conversación nueva para cada tema distinto sigue dando mejores resultados y cuida tu límite.</p>
+  <p><strong>Nivel de esfuerzo.</strong> Low o Medium para lo rutinario, High como equilibrio, y Extra high o Max para lo más difícil. A más esfuerzo, mejores respuestas en problemas complejos, pero más consumo. En los modelos actuales el razonamiento siempre está activo: lo que ajustas es el esfuerzo.</p>
+  <p><strong>Memoria de trabajo.</strong> Opus 5.6 y Sonnet 5.6 manejan conversaciones y documentos muy largos, pero una conversación nueva para cada tema distinto sigue dando mejores resultados y cuida tu límite.</p>
   <p><strong>Lo que sabe.</strong> El conocimiento de cada modelo llega hasta una fecha de corte, posterior a la cual no sabe nada. Para literatura reciente, cifras oficiales o cualquier dato de los últimos meses, pídele que busque y que cite las fuentes.</p>
   <div class="recuadro aviso">
     <strong>Los nombres de los modelos cambian seguido</strong>
@@ -534,7 +535,8 @@ Distingue siempre entre lo que está establecido en la literatura, lo que está 
       <ul>
         <li>Opus y los niveles de esfuerzo altos.</li>
         <li>Research y las tareas largas de varios pasos.</li>
-        <li>La aprobación automática (<em>«Automatically approve»</em>).</li>
+        <li>El modo <em>«Auto»</em>.</li>
+        <li>Varios hilos de un Proyecto trabajando a la vez (sección 7).</li>
         <li>Conversaciones muy largas y PDF pesados.</li>
       </ul>
     </div>
@@ -548,10 +550,11 @@ Distingue siempre entre lo que está establecido en la literatura, lo que está 
       </ul>
     </div>
   </div>
-  <p>Tu consumo lo ves en <em>Settings › Usage</em>. Si llegas al límite, puedes esperar al reinicio o, si tienes uno disponible, usar el botón <em>«Reset for free»</em>. También existen créditos de uso, que se pagan aparte.</p>
+  <p>Tu consumo lo ves en <em>Settings › Usage</em>. Si llegas al límite, puedes esperar al reinicio o, si tienes uno disponible, usar el botón <em>«Reset for free»</em>: Anthropic los da de vez en cuando y aparecen ahí mismo. Si activas los créditos de uso, al topar sigues trabajando y lo extra se cobra aparte, a tarifa de la API, hasta el tope mensual que tú fijes.</p>
+  <p>Si Pro se te queda corto, hay dos planes con más uso: Max, de 100 dólares al mes, con cinco veces el uso de Pro, y Ultra, de 200 dólares al mes, con diez veces el uso semanal de Pro. Ultra es el plan que hasta octubre se llamaba Max 20x. Los precios son los de la web, en dólares.</p>
   <div class="recuadro aviso">
     <strong>Planea contra tus fechas</strong>
-    <p>No dejes el trabajo con Claude para la víspera del cierre de una convocatoria o de una fecha de envío. Si se te acaba la ventana de 5 horas o el límite semanal, no hay forma de adelantarlo sin pagar.</p>
+    <p>No dejes el trabajo con Claude para la víspera del cierre de una convocatoria o de una fecha de envío. Si se te acaba la ventana de 5 horas o el límite semanal, no puedes contar con adelantarlo sin pagar.</p>
   </div>
 </section>
 
@@ -562,7 +565,7 @@ Distingue siempre entre lo que está establecido en la literatura, lo que está 
   <ol class="pasos">
     <li>En la barra lateral, entra a <strong>Projects</strong> y crea uno con el nombre de tu línea o tu manuscrito.</li>
     <li>Pega en las instrucciones del proyecto un texto como el de abajo, ajustado a tu caso.</li>
-    <li>Sube como archivos de consulta tus lecturas clave, tu protocolo, el manual de estilo de la revista objetivo y tu libro de códigos. Cada archivo puede pesar hasta 30 MB.</li>
+    <li>Sube como archivos de consulta tus lecturas clave, tu protocolo, el manual de estilo de la revista objetivo y tu libro de códigos. En la versión actual de Proyectos, cada archivo puede pesar hasta 30 MB.</li>
     <li>Trabaja siempre dentro del Proyecto cuando se trate de esa línea.</li>
   </ol>
   <div class="plantilla" data-titulo="Instrucciones del Proyecto"><pre>Este proyecto corresponde a mi investigación sobre <span class="campo">[tema]</span>, en <span class="campo">[disciplina]</span>. El producto en curso es <span class="campo">[un artículo para la revista X / el capítulo 4 de una tesis doctoral / un informe para la agencia financiadora]</span>.
@@ -576,6 +579,13 @@ Reglas de trabajo:
 - Cuando uses internet, cita con liga y señala si la fuente es revisada por pares.
 - Citas y referencias en formato <span class="campo">[APA 7 / Chicago / el que pida la revista]</span>.
 - Los casos del estudio se identifican solo por código (P01, P02...).</pre></div>
+  <h3>La versión nueva de Proyectos (beta)</h3>
+  <p>Anthropic está estrenando por etapas una versión nueva de Proyectos en los planes Pro, Max y Ultra. Ahí un Proyecto funciona como una sola conversación: le dices lo que necesitas conforme surge y Claude reparte el trabajo en hilos que avanzan en paralelo en la nube, aunque cierres la computadora. Todos los hilos parten de las instrucciones del Proyecto, y los que corren en la nube también de sus archivos y su memoria, así que lo anterior sigue valiendo. Si tu cuenta todavía no la tiene, puedes anotarte en la lista de espera en <code>claude.com/form/projects</code>.</p>
+  <ul>
+    <li><strong>Consumo:</strong> varios hilos trabajando a la vez gastan tu límite más rápido (sección 6).</li>
+    <li><strong>Conversaciones sueltas:</strong> ya puedes mover a un Proyecto tuyo las conversaciones que tenías sobre esa línea (función en beta).</li>
+    <li><strong>Si te pasan un Proyecto a la versión nueva:</strong> se conservan instrucciones, archivos, historial y tareas programadas. Conserva el Proyecto original aunque ya no lo uses: si lo borras, sus conversaciones se eliminan para siempre.</li>
+  </ul>
   <div class="recuadro aviso">
     <strong>Qué no subir al Proyecto</strong>
     <p>Bases de datos con información identificable, grabaciones, transcripciones sin anonimizar, manuscritos ajenos en dictamen, y datos no publicados de colegas que no te hayan autorizado a usarlos así.</p>
@@ -587,13 +597,13 @@ Reglas de trabajo:
   <p class="entrada">Una skill es un paquete de instrucciones, y a veces de archivos, que Claude carga solo cuando lo necesita. Sirve para que haga siempre igual de bien una tarea que repites.</p>
 
   <h3>Las que ya tienes</h3>
-  <p>Claude trae skills de fábrica para <strong>Word, Excel, PowerPoint y PDF</strong>, y las usa cuando le pides esos archivos. Para eso necesitas encendido <em>«Code execution and file creation»</em> (sección 3). También hay un directorio con skills de otras empresas: <em>Customize › Skills › «+» › Browse skills</em>.</p>
+  <p>Claude trae skills de fábrica para <strong>Word, Excel, PowerPoint y PDF</strong>, y las usa cuando le pides esos archivos. Para eso necesitas encendido <em>«Code execution and file creation»</em> (sección 3). Desde noviembre, skills, conectores y plugins viven juntos en la página <em>Plugins</em> de la barra lateral, que reemplazó a <em>Customize</em>: un filtro te muestra solo las skills, y las públicas vienen marcadas como <em>Verified</em> o <em>Community</em>.</p>
 
   <h3>Cómo instalar una skill</h3>
   <ol class="pasos">
     <li>Ten la skill en un archivo <strong>ZIP</strong>.</li>
-    <li>Ve a <em>Customize › Skills</em>, da clic en <strong>«+»</strong>, luego en <em>Create skill › Upload a skill</em> y sube el ZIP.</li>
-    <li>Revisa que su interruptor esté encendido.</li>
+    <li>Da clic en <em>Plugins</em> en la barra lateral, luego en <strong>Add</strong> › <em>Upload plugin</em>, y sube el ZIP. Si tu barra lateral todavía dice <em>Customize</em>, la ruta es <em>Customize › Skills › «+» › Create skill › Upload a skill</em>.</li>
+    <li>Revisa que aparezca en <em>Your plugins</em> y que esté activa.</li>
   </ol>
   <p>La skill queda guardada en tu cuenta y funciona en cualquier conversación, en la web y en la app de escritorio, sin reiniciar nada. Claude la usa sola cuando la tarea coincide con su descripción, o cuando se lo pides por su nombre.</p>
 
@@ -621,20 +631,20 @@ Reglas: no inventes nada que no esté en el texto. Si un apartado no aplica o
 el artículo no lo reporta, escribe "no reportado". Distingue siempre lo que
 dice el artículo de lo que es interpretación tuya.</pre></div>
   <ul>
-    <li><strong>Nombre:</strong> en minúsculas y con guiones, sin las palabras «claude» ni «anthropic».</li>
-    <li><strong>Descripción:</strong> de 200 caracteres o menos. De ella depende que Claude sepa cuándo usarla, así que di qué hace y cuándo aplica.</li>
+    <li><strong>Nombre:</strong> hasta 64 caracteres. Para evitar errores al subirla, escríbelo en minúsculas y con guiones, igual que la carpeta, y sin las palabras «claude» ni «anthropic».</li>
+    <li><strong>Descripción:</strong> de 1,024 caracteres o menos. De ella depende que Claude sepa cuándo usarla, así que di qué hace y cuándo aplica.</li>
     <li><strong>Empaquetado:</strong> comprime la carpeta en un ZIP. La carpeta va en la raíz del ZIP y se llama igual que la skill (<code>ficha-de-lectura</code>).</li>
   </ul>
   <p>Puedes pedirle a Claude que redacte el <code>SKILL.md</code> contigo a partir de una tarea que ya hiciste bien, por ejemplo pasándole una ficha que te haya quedado como la quieres.</p>
   <div class="recuadro info">
     <strong>Compartir y cuidar</strong>
-    <p>En el plan Pro cada persona sube las skills a su propia cuenta. Si tu cuerpo académico o tu grupo de investigación crea una que vale la pena —el formato de ficha común, la rúbrica de evaluación de avances—, compártela como archivo y que cada quien la instale. Instala solo skills de fuentes confiables y revisa sus archivos antes, porque una skill puede ejecutar código. Nunca pongas material no publicado dentro de una skill.</p>
+    <p>En el plan Pro cada persona sube las skills a su propia cuenta. Si tu cuerpo académico o tu grupo de investigación crea una que vale la pena —el formato de ficha común, la rúbrica de evaluación de avances—, compártela como archivo y que cada quien la instale. Instala solo skills de fuentes confiables y revisa sus archivos antes, aunque vengan marcadas como <em>Verified</em>, porque una skill puede ejecutar código. Nunca pongas material no publicado dentro de una skill.</p>
   </div>
 </section>
 
 <section id="programadas">
   <h2>9. Tareas programadas</h2>
-  <p>Claude puede repetir una tarea cada hora, cada día, cada semana o en días hábiles. Se crean escribiendo <code>/schedule</code>, desde <em>Scheduled</em> en la barra lateral o, en la experiencia nueva, pidiéndolo con tus palabras. Corren en la nube aunque tu computadora esté apagada.</p>
+  <p>Claude puede repetir una tarea cada hora, cada día, cada semana o en días hábiles. En la experiencia nueva basta con pedirlo en cualquier conversación: describe la tarea y cada cuánto debe correr, contesta lo que Claude te pregunte y confirma con <em>«Schedule»</em>. También puedes entrar a <em>Scheduled</em> en la barra lateral y dar clic en <em>«New task»</em>. Corren en la nube, aunque tu computadora esté apagada o la app cerrada.</p>
   <p>Para un investigador, el uso natural es la vigilancia: literatura nueva, convocatorias y cambios normativos. Dos ejemplos:</p>
   <div class="plantilla" data-titulo="Tarea programada: literatura nueva"><pre>Cada lunes a las 7:00, busca artículos y preprints publicados la semana anterior sobre <span class="campo">[tu tema]</span>, en español e inglés. Revisa repositorios de acceso abierto y servidores de preprints. Dame un máximo de 12 viñetas, cada una con título, autores, año, una línea de por qué me puede interesar y la liga. Si no hay nada relevante, dímelo en una línea en lugar de rellenar.</pre></div>
   <div class="plantilla" data-titulo="Tarea programada: convocatorias"><pre>El día 1 de cada mes, revisa las convocatorias abiertas de financiamiento a la investigación en <span class="campo">[tu país o área]</span> cuyo cierre caiga en los siguientes 90 días. Para cada una: organismo, monto, requisitos de elegibilidad, fecha de cierre y liga oficial. Ordénalas por fecha de cierre.</pre></div>
@@ -770,11 +780,11 @@ Marca con claridad qué es lo que dicen los participantes y qué es interpretaci
   <p>Mientras más puede hacer Claude, más importa cómo lo usas. Estas son las recomendaciones de Anthropic, aterrizadas al trabajo académico:</p>
   <ul>
     <li><strong>Instrucciones escondidas.</strong> Una página web o un PDF puede traer instrucciones escondidas para que Claude haga algo que no pediste. Si propone una acción rara, detenlo.</li>
-    <li><strong>Aprobación manual y lectura atenta.</strong> Con tus archivos, o en un sitio que usas por primera vez, cambia a <em>«Manually approve»</em> y revisa lo que vas a aprobar, sobre todo si borra, envía o modifica algo.</li>
+    <li><strong>Aprobación manual y lectura atenta.</strong> Con tus archivos, o en un sitio que usas por primera vez, cambia a <em>«Manual»</em> y revisa lo que vas a aprobar, sobre todo si borra, envía o modifica algo.</li>
     <li><strong>Carpeta dedicada y respaldo.</strong> Conecta solo la carpeta del trabajo en curso, nunca la raíz de tus documentos, y guarda copia de lo importante. Tus datos de campo y tus borradores no deberían estar en la misma carpeta que conectas.</li>
     <li><strong>Solo fuentes confiables</strong> para conectores, plugins y skills.</li>
-    <li><strong>Navegador.</strong> El navegador integrado puede importar las sesiones de tu navegador. Deja sin marcar la banca, el correo institucional y los sistemas donde gestionas evaluaciones o dictámenes. Claude in Chrome tiene sus propios riesgos: lee su guía de seguridad antes de activarlo.</li>
-    <li><strong>Uso de la computadora</strong> (computer use, beta): Claude ve tu pantalla sin ningún aislamiento. No lo uses mientras tengas abiertos expedientes, datos de participantes o sistemas institucionales.</li>
+    <li><strong>Navegador.</strong> El navegador integrado puede importar las sesiones de tu navegador. Deja sin marcar la banca, el correo institucional y los sistemas donde gestionas evaluaciones o dictámenes. Si usas la función en beta que guarda tus inicios de sesión para las tareas de Claude en el navegador, tampoco guardes ahí esos accesos. Claude in Chrome tiene sus propios riesgos: lee su guía de seguridad antes de activarlo.</li>
+    <li><strong>Uso de la computadora</strong> (computer use): Claude ve tu pantalla sin ningún aislamiento. No lo uses mientras tengas abiertos expedientes, datos de participantes o sistemas institucionales.</li>
     <li><strong>Tú respondes</strong> por lo que Claude haga en tu nombre.</li>
   </ul>
   <p>Si notas un comportamiento sospechoso de Claude, repórtalo a <code>usersafety@anthropic.com</code>. Si crees que se expuso información protegida de una investigación, avisa además a tu comité de ética o a la instancia que corresponda en tu institución.</p>
@@ -784,18 +794,18 @@ Marca con claridad qué es lo que dicen los participantes y qué es interpretaci
   <h2>14. Ayuda y recursos</h2>
   <div class="tarjetas dos">
     <div class="tarjeta"><h4>Centro de ayuda</h4><p><code>support.claude.com</code>. Dentro de la app, en el menú › <em>Get help</em>, hay un asistente y, si hace falta, atención humana.</p></div>
-    <div class="tarjeta"><h4>Cursos gratuitos</h4><p><code>academy.claude.com</code>, con cursos de Anthropic para aprender a usar Claude.</p></div>
+    <div class="tarjeta"><h4>Cursos gratuitos</h4><p>Claude Academy, en <code>academy.claude.com</code>, con cursos gratuitos de Anthropic para aprender a usar Claude.</p></div>
     <div class="tarjeta"><h4>Ejemplos de skills</h4><p><code>github.com/anthropics/skills</code>. Revísalas antes de instalarlas.</p></div>
     <div class="tarjeta"><h4>Políticas editoriales</h4><p>Antes de enviar, consulta las instrucciones para autores de tu revista objetivo y los lineamientos de integridad de tu institución. Son la referencia que manda.</p></div>
   </div>
-  <p class="nota-pie">Claude cambia con frecuencia. Las funciones, modelos y límites descritos aquí corresponden a octubre de 2026. Si algo no coincide con lo que ves en tu app, la documentación oficial de Anthropic es la que manda.</p>
+  <p class="nota-pie">Claude cambia con frecuencia. Las funciones, modelos y límites descritos aquí corresponden a diciembre de 2026. Si algo no coincide con lo que ves en tu app, la documentación oficial de Anthropic es la que manda.</p>
 </section>
 
 <section id="citar">
   <h2>Cómo citar este manual</h2>
   <p>Referencia en formato APA, 7.ª edición:</p>
   <div class="plantilla cita" data-titulo="Referencia APA 7" data-copiar="html">
-    <p class="referencia">Valdez Palazuelos, O. (2026, 29 de octubre). <em>Manual de Claude para investigación de posgrado</em>. https://omarvaldez.com/manual-claude/</p>
+    <p class="referencia">Valdez Palazuelos, O. (2026, 26 de diciembre). <em>Manual de Claude para investigación de posgrado</em>. https://omarvaldez.com/manual-claude/</p>
   </div>
   <p>Cita en el texto: (Valdez Palazuelos, 2026) o, en forma narrativa, Valdez Palazuelos (2026).</p>
   <p class="nota-pie">La fecha de la referencia es la de la última actualización. Si el manual cambia después de que lo consultes, conserva la fecha de la versión que usaste: aparece al inicio de la página y en el PDF.</p>
@@ -805,6 +815,17 @@ Marca con claridad qué es lo que dicen los participantes y qué es interpretaci
   <h2>Registro de cambios</h2>
   <p>Claude cambia rápido, y este manual con él. Aquí queda qué se modificó y cuándo.</p>
   <ol class="cambios">
+    <li>
+      <time datetime="2026-12-26">26 de diciembre de 2026</time>
+      <ul>
+        <li>Modelos (sección 5): Opus 5.6 y Sonnet 5.6, del 21 de diciembre, y Fable 5.2, del 9 de noviembre, que en Pro sigue cobrándose aparte.</li>
+        <li>Planes y límites (sección 6): el plan Max 20x ahora se llama Ultra; cuánto uso dan Max y Ultra, y cómo funcionan los créditos de uso.</li>
+        <li>Proyectos (sección 7): la versión nueva, en beta y por etapas para Pro, Max y Ultra.</li>
+        <li>Skills y tareas programadas (secciones 8 y 9): la página Plugins reemplazó a Customize, la descripción de una skill admite hasta 1,024 caracteres y las tareas se crean desde cualquier conversación o con «New task».</li>
+        <li>Ajustes (sección 3): los nombres del diseño nuevo, la ruta correcta de las instrucciones generales y la app de escritorio, que ahora pide macOS 13 o superior.</li>
+        <li>Claude Science, el plugin en beta para investigación científica (sección 4); los modos de permisos ahora se llaman «Auto» y «Manual» (secciones 4, 6 y 13), y un PDF de más de 100 páginas se lee solo como texto.</li>
+      </ul>
+    </li>
     <li>
       <time datetime="2026-10-29">29 de octubre de 2026</time>
       <ul>
@@ -823,7 +844,7 @@ Marca con claridad qué es lo que dicen los participantes y qué es interpretaci
 </section>
 
 <footer class="pie">
-  <p><strong>Manual de Claude para investigación de posgrado</strong> · Última actualización: 29 de octubre de 2026.</p>
+  <p><strong>Manual de Claude para investigación de posgrado</strong> · Última actualización: 26 de diciembre de 2026.</p>
   <p>Material elaborado por el <strong>Dr. Omar Valdez Palazuelos</strong>, Investigador SNII Nivel I.</p>
   <p>Guía independiente, sin afiliación con Anthropic ni respaldo de su parte. Claude es una marca de Anthropic.</p>
   <p>© 2026 Omar Valdez Palazuelos. Todos los derechos reservados. Se autoriza su uso con fines académicos y de formación citando la fuente. Este documento no constituye asesoría legal ni sustituye las políticas de integridad académica de cada institución o revista.</p>
