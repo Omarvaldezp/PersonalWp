@@ -1863,7 +1863,7 @@ function openModal(type, data = null) {
                     <div id="quillEditor"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Fecha de publicación</label><input type="datetime-local" id="f_date" value="${data?.created_at ? new Date(data.created_at).toISOString().slice(0, 16) : new Date().toISOString().slice(0, 16)}"></div>
+                    <div class="form-group"><label>Fecha de publicación</label><input type="datetime-local" id="f_date" value="${fechaParaInput(data?.created_at)}"></div>
                     <div class="form-group" style="display:flex; gap:1.5rem; align-items:flex-end; padding-bottom:0.7rem;">
                         <div class="form-check"><input type="checkbox" id="f_published" ${data?.published ? 'checked' : ''}><label for="f_published">Publicado</label></div>
                         <div class="form-check"><input type="checkbox" id="f_featured" ${data?.featured ? 'checked' : ''}><label for="f_featured">Featured</label></div>
@@ -2192,6 +2192,15 @@ function esc(str) {
         .replace(/'/g, '&#39;');
 }
 function fmtDate(d) { return new Date(d).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }); }
+// Un <input type="datetime-local"> no lleva zona horaria: el navegador lo muestra
+// y lo lee como hora local. Por eso se llena con la hora local y no con
+// toISOString(), que da UTC: en Sinaloa cada guardado recorría la fecha 7 horas.
+// Sin fecha, devuelve la hora actual.
+function fechaParaInput(fecha) {
+    const d = fecha ? new Date(fecha) : new Date();
+    const dos = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}T${dos(d.getHours())}:${dos(d.getMinutes())}`;
+}
 function toast(msg, type = 'success') {
     const t = document.getElementById('toast');
     t.textContent = msg; t.className = 'toast ' + type;
