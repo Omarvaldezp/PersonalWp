@@ -35,7 +35,7 @@ Archivos del sitio público (todos en `src/`, el deploy manda sobre ellos):
 | Ruta | Qué es |
 |---|---|
 | `index.html` | Portada, con carga dinámica desde Supabase |
-| `post.html` | Artículo de blog individual (`?slug=...`) |
+| `entrada.html` | Plantilla de los artículos del blog; se ven en `/blog/<slug>/` (ver "Páginas del blog") |
 | `css/custom.css` | Estilos de todo el sitio |
 | `js/supabase-config.js` | Cliente de Supabase y funciones de datos (`window.API`) |
 | `js/app.js` | Lógica de la portada (formularios, filtros, animaciones) |
@@ -491,7 +491,7 @@ hace ChatGPT con su foto como referencia.
   `posts.multimedia_estado = 'pendiente'` → la skill la toma (`en_proceso`),
   genera, pide confirmación antes de publicar, sube a Spotify y YouTube, y
   guarda enlaces y archivos **desde el mismo diálogo del panel** (`listo`) →
-  `post.html` muestra solo la sección "Escucha y mira" (`#multimedia`).
+  `entrada.html` muestra solo la sección "Escucha y mira" (`#multimedia`).
 - La infografía y el PDF van al bucket `images`, carpeta `multimedia/`. En el
   artículo **nunca se enlazan directo** (Omar no quiere que se vea la dirección
   de Supabase, y un dominio propio para Storage es de paga): se abren en un
@@ -501,11 +501,37 @@ hace ChatGPT con su foto como referencia.
 - `11_multimedia_posts.sql` limita los enlaces: Spotify sólo
   `https://open.spotify.com/episode|show/...`, YouTube sólo `youtube.com/watch`,
   `/shorts` o `youtu.be`, y los archivos sólo del bucket del proyecto.
-  `post.html` vuelve a extraer el id antes de armar cada iframe.
+  `entrada.html` vuelve a extraer el id antes de armar cada iframe.
 - El audio y el video salen del texto: si el artículo se corrige después, ya
   no coinciden. El panel lo advierte.
 - YouTube: la skill marca "contenido alterado o sintético: Sí" y las
   descripciones dicen que el material se generó con IA.
+
+### Páginas del blog (`/blog/<slug>/`)
+
+WhatsApp, Facebook, LinkedIn y X no ejecutan JavaScript: leen el título, el
+resumen y la imagen del HTML tal como sale del servidor. Hasta diciembre de 2026
+las entradas vivían en `post.html?slug=...` y al compartirlas salía siempre
+"Blog | Dr. Omar Valdez Palazuelos" con la imagen genérica.
+
+- `scripts/generar-paginas-blog.mjs` corre en el deploy, antes de publicar, como
+  parte de `npm run build` (`package.json`). Lee de Supabase las entradas publicadas y escribe `src/blog/<slug>/index.html`
+  (copia de `src/entrada.html` con sus datos en el `<head>`) y `compartir.jpg`
+  (portada en JPEG de 1200x630). `src/blog/` está en `.gitignore`: no se edita.
+- El texto **no** se copia: la página lo carga de Supabase. Una corrección en el
+  panel se ve de inmediato; sólo la vista previa espera al siguiente deploy.
+- **Al publicar una entrada o cambiarle título, extracto o portada hace falta un
+  deploy.** Agregarla al sitemap ya lo dispara; si no, GitHub > Actions > Deploy
+  to SiteGround > Run workflow, con la rama que se despliega. Mientras tanto la
+  entrada abre bien (`.htaccess` la muestra con `entrada.html`), sólo que se
+  comparte con los datos generales.
+- Los enlaces viejos `post.html?slug=...` redirigen (301) desde `src/.htaccess`.
+  **No vuelvas a crear `src/post.html`:** NGINX entrega los `.html` que existen
+  sin leer `.htaccess`, y la redirección dejaría de funcionar.
+- Si Supabase no responde, el script falla y el deploy se detiene a propósito:
+  sin `src/blog/`, la acción borraría esas páginas del servidor.
+- WhatsApp y Facebook guardan la vista previa de un enlace ya compartido. Para
+  refrescarla: https://developers.facebook.com/tools/debug/
 
 ### Caché de SiteGround para HTML
 
@@ -516,6 +542,12 @@ el 10 y 11 de octubre de 2026). Se resolvió con `Cache-Control: no-cache` para
 parámetros ya entrega la versión nueva sin vaciar nada. Si alguna vez vuelve a
 pasar, Site Tools > Speed > Caching > Flush Cache. Para verificar un deploy,
 compara con y sin `?nc=` aleatorio.
+
+**Ojo, comprobado el 27 de diciembre de 2026:** eso sólo vale para direcciones
+que terminan en `/` (`/`, `/trama/`, `/blog/<slug>/`), que pasan por Apache. Un
+`.html` pedido por su nombre (`/privacidad.html`, `/unsubscribe.html`) lo entrega
+NGINX directo, sin `.htaccess`: sale con `max-age=15552000` (180 días), sin
+encabezados de seguridad y sin la redirección de `www`.
 
 ### Accesos a los micro sitios
 

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generar-paginas-blog.mjs",
     "preview": "vite preview",
     "firebase:init": "firebase login && firebase init",
     "firebase:deploy": "firebase deploy",
@@ -15,8 +15,9 @@
   "author": "Omar Valdez Palazuelos",
   "license": "MIT",
   "devDependencies": {
-    "vite": "^5.0.0",
-    "firebase-tools": "^13.0.0"
+    "firebase-tools": "^13.0.0",
+    "sharp": "^0.35.6",
+    "vite": "^5.0.0"
   },
   "dependencies": {
     "firebase": "^10.7.0"

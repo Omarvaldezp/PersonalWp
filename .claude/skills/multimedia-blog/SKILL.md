@@ -100,7 +100,7 @@ Notebook es:
 
 Autor: Dr. Omar Valdez Palazuelos, profesor-investigador de la Facultad de
 Contaduría y Administración de la Universidad Autónoma de Sinaloa.
-Artículo completo: https://omarvaldez.com/post.html?slug={slug}
+Artículo completo: https://omarvaldez.com/blog/{slug}/
 ```
 
 ### 3. Confirmar y generar en Gemini Notebook
@@ -221,7 +221,7 @@ Dile a Omar, en pocas líneas:
 
 - Los enlaces de Spotify y YouTube.
 - Que el artículo ya muestra "Escucha y mira" (si está publicado:
-  `https://omarvaldez.com/post.html?slug={slug}#multimedia`).
+  `https://omarvaldez.com/blog/{slug}/#multimedia`).
 - Que `presentacion.pdf` puede subirlo a LinkedIn como documento (carrusel):
   la API de LinkedIn que usa el panel no lo publica.
 - Que `infografia.png` queda lista para Instagram.

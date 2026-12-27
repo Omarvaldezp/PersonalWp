@@ -13,19 +13,23 @@
         gtag('config', 'G-CBXB26M1F4');
     </script>
 
-    <!-- SEO Base (se actualizan dinámicamente con JS) -->
+    <!-- SEO Base. scripts/generar-paginas-blog.mjs escribe estos datos en la
+         página de cada entrada (/blog/<slug>/) buscándolos por su id; el script
+         de abajo los actualiza si la entrada cambió después del deploy. -->
     <meta name="description" id="metaDesc" content="Dr. Omar Valdez Palazuelos — Artículos sobre Blockchain, Bitcoin, IA y Fintech.">
     <meta name="author" content="Omar Valdez Palazuelos">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" id="canonicalUrl" href="https://omarvaldez.com/post.html">
+    <link rel="canonical" id="canonicalUrl" href="https://omarvaldez.com/#blog">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Dr. Omar Valdez Palazuelos">
     <meta property="og:title" id="ogTitle" content="Blog | Dr. Omar Valdez Palazuelos">
     <meta property="og:description" id="ogDesc" content="Artículos sobre Blockchain, Bitcoin, IA y Fintech.">
-    <meta property="og:url" id="ogUrl" content="https://omarvaldez.com/post.html">
+    <meta property="og:url" id="ogUrl" content="https://omarvaldez.com/#blog">
     <meta property="og:image" id="ogImage" content="https://omarvaldez.com/img/og-default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -259,9 +263,9 @@
         });
     }
 
-    // Get slug from URL
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('slug');
+    // La dirección de cada entrada es /blog/<slug>/. También se acepta ?slug=
+    const ruta = window.location.pathname.match(/^\/blog\/([A-Za-z0-9_-]+)\/?$/);
+    const slug = ruta ? ruta[1] : new URLSearchParams(window.location.search).get('slug');
 
     if (!slug) {
         showError();
@@ -552,7 +556,7 @@
             mostrarMultimedia(post);
 
             // === SEO: Update meta tags dynamically ===
-            const pageUrl = `https://omarvaldez.com/post.html?slug=${slug}`;
+            const pageUrl = `https://omarvaldez.com/blog/${slug}/`;
             document.getElementById('pageTitle').textContent = `${post.title} | Dr. Omar Valdez Palazuelos`;
             document.title = `${post.title} | Dr. Omar Valdez Palazuelos`;
             setMeta('metaDesc', post.excerpt || post.title);
@@ -560,7 +564,6 @@
             setMeta('ogTitle', post.title);
             setMeta('ogDesc', post.excerpt || post.title);
             setAttr('ogUrl', 'content', pageUrl);
-            if (post.image_url) setAttr('ogImage', 'content', post.image_url);
             setMeta('twTitle', post.title);
             setMeta('twDesc', post.excerpt || post.title);
 
@@ -638,7 +641,7 @@
             grid.innerHTML = related.map(p => {
                 const date = new Date(p.created_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
                 const iconMap = { blockchain: '<i class="fas fa-link"></i>', ia: '<i class="fas fa-robot"></i>', marketing: '<i class="fas fa-bullhorn"></i>', fintech: '<i class="fas fa-briefcase"></i>', ecommerce: '<i class="fas fa-shopping-cart"></i>' };
-                return `<a href="/post.html?slug=${escAttr(p.slug)}" class="related-card">
+                return `<a href="/blog/${escAttr(p.slug)}/" class="related-card">
                     <div class="related-thumb">${p.image_url ? `<img src="${escAttr(p.image_url)}" alt="${escAttr(p.title)}">` : (iconMap[p.category] || '<i class="fas fa-file-alt"></i>')}</div>
                     <div class="related-body">
                         <span class="related-date">${date}</span>

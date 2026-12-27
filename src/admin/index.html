@@ -819,7 +819,7 @@ function renderPosts(data) {
         <td>${p.published ? '<span class="badge badge-green">Publicado</span>' : '<span class="badge badge-yellow">Borrador</span>'}${p.featured ? ' <span class="badge badge-blue">★</span>' : ''}${badgeMultimedia(p.multimedia_estado)}</td>
         <td>${fmtDate(p.created_at)}</td>
         <td class="actions">
-            <a href="/post.html?slug=${encodeURIComponent(p.slug)}" target="_blank" class="btn-link" title="Vista previa">👁 Ver</a>
+            <a href="/blog/${encodeURIComponent(p.slug)}/" target="_blank" class="btn-link" title="Vista previa">👁 Ver</a>
             <button class="btn btn-ghost btn-sm" onclick="editPost('${p.id}')">Editar</button>
             <button class="btn btn-ghost btn-sm" onclick="duplicatePost('${p.id}')" title="Duplicar"><i class="fas fa-copy"></i></button>
             <button class="btn btn-ghost btn-sm" onclick="nuevoBorradorDesdePost('${p.id}')" title="Preparar post para LinkedIn"><i class="fab fa-linkedin"></i></button>
@@ -2332,7 +2332,7 @@ function renderRedes(data) {
 async function nuevoBorradorDesdePost(postId) {
     const { data: p, error } = await db.from('posts').select('*').eq('id', postId).single();
     if (error || !p) { toast('No se encontró la entrada', 'error'); return; }
-    const enlace = 'https://omarvaldez.com/post.html?slug=' + encodeURIComponent(p.slug);
+    const enlace = 'https://omarvaldez.com/blog/' + encodeURIComponent(p.slug) + '/';
     const texto = [
         p.title,
         '',
@@ -2483,7 +2483,7 @@ function abrirBorradorRedes(id = null, fila = null) {
             <div class="char-count" id="rd_cc"></div>
             <div class="form-hint">LinkedIn muestra unos 210 caracteres antes de "ver más": la primera línea es la que engancha. Los #hashtags se convierten solos al formato de LinkedIn.</div>
         </div>
-        <div class="form-group"><label>Enlace (opcional)</label><input id="rd_enlace" value="${esc(r.enlace || '')}" placeholder="https://omarvaldez.com/post.html?slug=..."></div>
+        <div class="form-group"><label>Enlace (opcional)</label><input id="rd_enlace" value="${esc(r.enlace || '')}" placeholder="https://omarvaldez.com/blog/..."></div>
         <div class="form-row">
             <div class="form-group"><label>Título de la tarjeta</label><input id="rd_titulo" value="${esc(r.enlace_titulo || '')}" maxlength="200"></div>
             <div class="form-group"><label>Descripción de la tarjeta</label><input id="rd_desc" value="${esc(r.enlace_descripcion || '')}" maxlength="300"></div>
@@ -2724,7 +2724,7 @@ async function nuevoBorradorInstagram(postId) {
     ].join('\n').replace(/\n{3,}/g, '\n\n');
     const { data, error: e2 } = await db.from('redes_publicaciones').insert([{
         red: 'instagram', post_id: p.id, texto,
-        enlace: 'https://omarvaldez.com/post.html?slug=' + encodeURIComponent(p.slug),
+        enlace: 'https://omarvaldez.com/blog/' + encodeURIComponent(p.slug) + '/',
         enlace_titulo: p.title, imagen_url: imagenes[0], imagenes
     }]).select().single();
     if (e2) { toast('Error: ' + e2.message + (e2.code === '42703' ? ' (falta correr 12_instagram.sql)' : ''), 'error'); return; }

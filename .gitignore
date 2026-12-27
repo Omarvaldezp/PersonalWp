@@ -6,6 +6,8 @@ vendor/
 dist/
 build/
 *.log
+# Páginas del blog: las genera el deploy
+src/blog/
 
 # Environment variables
 .env

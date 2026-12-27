@@ -1,7 +1,7 @@
 # Títulos y descripciones
 
 Español de México, sin emojis. El enlace del artículo es siempre
-`https://omarvaldez.com/post.html?slug={slug}`.
+`https://omarvaldez.com/blog/{slug}/`.
 
 ## Título
 
